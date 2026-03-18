@@ -14,5 +14,7 @@ data class VirdinWindowConfig(
     val windowBottomStartRoundness: Int,
     val windowBottomEndRoundness: Int,
     val borderColor: Long,
-    val buttonPosition: ButtonPosition
+    val buttonPosition: ButtonPosition,
+    val snapHintColor: Long,
+    val titleColor:Long,
 )

@@ -1,16 +1,17 @@
 package pkg.virdin.window.models
 
 import androidx.compose.ui.graphics.Color
-import pkg.virdin.window.VirdinColors
+
 
 data class VirdinWindowButtonColors(
-    val closeButtonColor: Color = Color.Red,
-    val closeButtonHintColor: Color = VirdinColors.SoftCharcoal,
-
-    val maximizedButtonColor: Color = Color.White,
-    val maximizedButtonHintColor: Color = VirdinColors.SoftCharcoal,
-
-    val minimizedButtonColor: Color = Color.Black,
-    val minimizedButtonHintColor: Color = VirdinColors.BrightFeatherYellow,
-    val snapLeft: Color = Color.Black.copy(alpha = 0.0f)
+    val closeButtonColor: Color,
+    val closeButtonHintColor: Color,
+    val maximizedButtonColor: Color,
+    val maximizedButtonHintColor: Color,
+    val minimizedButtonColor: Color,
+    val minimizedButtonHintColor: Color,
+    val snapLeft: Color,
+    val snapRight: Color,
+    val snapLeftHint: Color,
+    val snapRightHint: Color
 )

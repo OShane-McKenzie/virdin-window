@@ -1,5 +1,7 @@
 package pkg.virdin.window.objects.singletons
 
+import androidx.compose.ui.graphics.Color
+
 object VirdinColors {
 
 
@@ -9,6 +11,7 @@ object VirdinColors {
 
     val FeatherGray = Color(0xFFB4AAB4)
     val FeatherGrayLight = Color(0xFFC8BEBE)
+    val FeatherGrayLight2 = Color(0xFFE1E1E1)
     val FeatherGrayDark = Color(0xFFAAA0AA)
 
     val RustWing = Color(0xFFC14A24)

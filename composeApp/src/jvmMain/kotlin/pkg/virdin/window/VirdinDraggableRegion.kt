@@ -1,19 +1,17 @@
 package pkg.virdin.window
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.awt.ComposeWindow
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.WindowPosition
+import androidx.compose.ui.window.WindowState
 import java.awt.MouseInfo
 import java.awt.Rectangle
 import java.awt.Toolkit
@@ -21,7 +19,14 @@ import javax.swing.SwingUtilities
 import kotlin.math.hypot
 
 @Composable
-fun VirdinDraggableRegion(){
+fun VirdinDraggableRegion(
+    window: ComposeWindow,
+    state: WindowState,
+    snapState: MutableState<SnapState?>,
+    onMaximisedChange:(Boolean)->Unit = {},
+    content: @Composable ()->Unit = {}
+){
+    val density = LocalDensity.current
     Box(
         modifier = Modifier.pointerInput(Unit) {
             awaitPointerEventScope {
@@ -52,7 +57,7 @@ fun VirdinDraggableRegion(){
                                     }
                                     snapState.value?.preSnapBounds?.set(null)
                                     snapState.value?.snapCooldownUntil?.set(System.currentTimeMillis() + 1000L)
-                                    isMaximized = false
+                                    onMaximisedChange.invoke(false)
                                 } else {
                                     snapState.value?.preSnapBounds?.set(
                                         Rectangle(window.location.x, window.location.y, window.width, window.height)
@@ -62,7 +67,7 @@ fun VirdinDraggableRegion(){
                                         state.position = WindowPosition(0.dp, 0.dp)
                                         state.size = DpSize(screen.width.toDp(), screen.height.toDp())
                                     }
-                                    isMaximized = true
+                                    onMaximisedChange.invoke(true)
                                 }
                             }
                             snapState.value?.isDragging?.set(false)
@@ -125,7 +130,7 @@ fun VirdinDraggableRegion(){
                                     }
                                     snapState.value?.preSnapBounds?.set(null)
                                     snapState.value?.snapCooldownUntil?.set(System.currentTimeMillis() + 1000L)
-                                    isMaximized = false
+                                    onMaximisedChange.invoke(false)
                                 }
                                 if (triggered) {
                                     val m = MouseInfo.getPointerInfo().location
@@ -148,6 +153,7 @@ fun VirdinDraggableRegion(){
                                 SwingUtilities.invokeLater {
                                     window.setLocation(m.x - offsetX, m.y - offsetY)
                                 }
+                                onMaximisedChange.invoke(false)
                             }
                             snapState.value?.isDragging?.set(false)
                         }
@@ -158,19 +164,6 @@ fun VirdinDraggableRegion(){
             }
         }
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth(0.99f)
-                .height(80.dp)
-                .background(
-                    color = Color(config.titleBarColor).copy(alpha = config.titleBarTransparency),
-                    shape = RoundedCornerShape(50)
-                )
-                .border(
-                    width = 2.dp,
-                    color = Color(config.titleBarColor).copy(alpha = config.titleBarTransparency),
-                    shape = RoundedCornerShape(50)
-                )
-        ) {}
+        content.invoke()
     }
 }

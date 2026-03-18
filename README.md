@@ -8,14 +8,15 @@ A custom Compose Desktop window library built for the **Virdin Linux desktop env
 ## Features
 
 - **Liquid glass rendering** via `io.github.fletchmckee.liquid` on both the title bar and window background
-- **Edge snap with zone hints** -- drag a window to any screen edge or corner to snap it to one of 7 predefined zones, with a translucent overlay hint rendered in real time
+- **Edge snap with zone hints** - drag a window to any screen edge or corner to snap it to one of 7 predefined zones, with a translucent overlay hint rendered in real time
 - **Snap button controls** in the title bar for instant left/right snapping without dragging
 - **Drag-to-restore** from snapped or maximized states, with proportional cursor offset preservation
 - **Double-click to maximize/restore** directly on the title bar
 - **5 button layout positions** covering grouped and separated close/maximize/minimize arrangements
-- **Fully serializable config** -- `VirdinWindowConfig` is `@Serializable`, making user preference persistence straightforward
+- **Fully serializable config** - `VirdinWindowConfig` is `@Serializable`, making user preference persistence straightforward
 - **Transparent, undecorated window** with configurable corner roundness and border color
 - **Minimum size enforcement** via a component listener attached at window creation
+- **Virdin GUI components** - a full set of themed, animated UI controls built on the Virdin color palette
 
 ---
 
@@ -33,7 +34,7 @@ dependencyResolutionManagement {
 
 // build.gradle.kts
 dependencies {
-    implementation("com.github.OShane-McKenzie:virdin-window:1.0.0-ALPHA")
+    implementation("com.github.OShane-McKenzie:virdin-window:1.0.1-ALPHA")
 }
 ```
 
@@ -208,9 +209,160 @@ fun VirdinDraggableRegion(
 
 ---
 
+## GUI Components
+
+### `VirdinButton`
+
+A filled, elevated button. Background and elevation animate on hover and press.
+
+```kotlin
+@Composable
+fun VirdinButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    containerColor: Color = VirdinComponentColors.CrownGold,
+    contentColor: Color = VirdinComponentColors.InkBlack,
+    content: @Composable () -> Unit
+)
+```
+
+---
+
+### `VirdinTextButton`
+
+A text-only button with no background at rest. Shows a translucent tinted fill on hover.
+
+```kotlin
+@Composable
+fun VirdinTextButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    contentColor: Color = VirdinComponentColors.CrownGold,
+    content: @Composable () -> Unit
+)
+```
+
+---
+
+### `VirdinFloatingActionButton`
+
+A circular action button with elevation. Accepts any `ImageVector` icon and a configurable size.
+
+```kotlin
+@Composable
+fun VirdinFloatingActionButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    icon: ImageVector = Icons.Filled.Add,
+    contentDescription: String = "Action",
+    containerColor: Color = VirdinComponentColors.CrownGold,
+    contentColor: Color = VirdinComponentColors.InkBlack,
+    size: Dp = 56.dp
+)
+```
+
+---
+
+### `VirdinTextField`
+
+A filled text field with rounded top corners and an animated bottom indicator line. The indicator is 1dp at rest and grows to 2dp on focus.
+
+```kotlin
+@Composable
+fun VirdinTextField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    placeholder: String = "",
+    enabled: Boolean = true,
+    singleLine: Boolean = true,
+    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
+    keyboardActions: KeyboardActions = KeyboardActions.Default,
+    visualTransformation: VisualTransformation = VisualTransformation.None,
+    textColor: Color = VirdinComponentColors.InkBlack,
+    placeholderColor: Color = VirdinComponentColors.WingGray,
+    backgroundColor: Color = VirdinComponentColors.OffWhite,
+    focusedIndicatorColor: Color = VirdinComponentColors.CrownGold,
+    unfocusedIndicatorColor: Color = VirdinComponentColors.FeatherGrayDark
+)
+```
+
+---
+
+### `VirdinOutlinedTextField`
+
+A compact outlined text field with a filled background and minimal inner padding. Border animates from 1dp to 2dp on focus.
+
+```kotlin
+@Composable
+fun VirdinOutlinedTextField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    placeholder: String = "",
+    enabled: Boolean = true,
+    singleLine: Boolean = true,
+    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
+    keyboardActions: KeyboardActions = KeyboardActions.Default,
+    visualTransformation: VisualTransformation = VisualTransformation.None,
+    textColor: Color = VirdinComponentColors.InkBlack,
+    placeholderColor: Color = VirdinComponentColors.WingGray,
+    backgroundColor: Color = VirdinComponentColors.OffWhite,
+    focusedBorderColor: Color = VirdinComponentColors.CrownGold,
+    unfocusedBorderColor: Color = VirdinComponentColors.FeatherGrayDark
+)
+```
+
+---
+
+### `VirdinCheckbox`
+
+A checkbox with an optional inline label. Supports custom checked and checkmark colors.
+
+```kotlin
+@Composable
+fun VirdinCheckbox(
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    checkedColor: Color = VirdinComponentColors.CrownGold,
+    uncheckedBorderColor: Color = VirdinComponentColors.WingGray,
+    checkmarkColor: Color = VirdinComponentColors.InkBlack,
+    label: String = "",
+    labelColor: Color = VirdinComponentColors.InkBlack
+)
+```
+
+---
+
+### `VirdinRadioButton`
+
+A radio button with an optional inline label. Manage selection externally by tracking a selected index or value and passing `selected = yourIndex == thisIndex` per button.
+
+```kotlin
+@Composable
+fun VirdinRadioButton(
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    selectedColor: Color = VirdinComponentColors.CrownGold,
+    unselectedBorderColor: Color = VirdinComponentColors.WingGray,
+    label: String = "",
+    labelColor: Color = VirdinComponentColors.InkBlack
+)
+```
+
+---
+
 ## Color Palette
 
-`VirdinColors` provides the built-in palette used by the default configurations:
+### `VirdinColors`
+
+The core palette used by the window chrome and default configurations:
 
 | Name | Value |
 |---|---|
@@ -223,6 +375,44 @@ fun VirdinDraggableRegion(
 | `RustWing` | `#C14A24` |
 | `LeafGreen` | `#6F8A5C` |
 | `MossGreen` | `#8FA678` |
+
+### `VirdinComponentColors`
+
+An extended palette used by the GUI components, drawn from the plumage and habitat of the Verdin bird:
+
+| Name | Value | Note |
+|---|---|---|
+| `CrownGold` | `#F5B800` | Verdin's vivid yellow crown -- primary accent |
+| `WarmStraw` | `#F0D080` | Pale yellow hover/disabled tint |
+| `SolarYellow` | `#FFC82E` | |
+| `BrightFeatherYellow` | `#FFD84A` | |
+| `DeepGoldenYellow` | `#E3A91E` | |
+| `WingGray` | `#8A8A96` | Verdin wing tone |
+| `DoveGray` | `#D4D0D4` | Soft surface gray |
+| `FeatherGray` | `#B4AAB4` | |
+| `FeatherGrayLight` | `#C8BEBE` | |
+| `FeatherGrayLight2` | `#E1E1E1` | |
+| `FeatherGrayDark` | `#AAA0AA` | |
+| `PureBlack` | `#000000` | |
+| `PureWhite` | `#FFFFFF` | |
+| `InkBlack` | `#1C1C1C` | |
+| `SoftCharcoal` | `#2E2E2E` | |
+| `OffWhite` | `#F7F5F0` | Warm white, Verdin belly |
+| `GhostWhite` | `#F0EFF4` | |
+| `OliveWing` | `#7A8B50` | Verdin olive-green back |
+| `SageGreen` | `#A3B890` | Muted sage |
+| `FernGreen` | `#5A7A45` | Deeper foliage green |
+| `CactusGreen` | `#4E6B3C` | Desert scrub, Verdin habitat |
+| `LeafGreen` | `#6F8A5C` | |
+| `MossGreen` | `#8FA678` | |
+| `BranchBrown` | `#6B4A2A` | |
+| `BarkBrown` | `#8B6340` | Dry branch tone |
+| `DustBrown` | `#B89870` | Desert dust |
+| `ChestnutFlank` | `#9E5A38` | Verdin chestnut flank patch |
+| `RustWing` | `#C14A24` | |
+| `TerracottaRed` | `#B85C3A` | |
+| `DesertSkyBlue` | `#7AABCC` | Clear desert sky |
+| `HazeBlue` | `#ADC8DC` | Hazy horizon |
 
 ---
 
@@ -244,7 +434,16 @@ pkg.virdin.window
     ├── enums/
     │   └── ButtonPosition.kt
     └── singletons/
-        └── VirdinColors.kt
+        ├── VirdinColors.kt
+        └── VirdinComponentColors.kt
+pkg.virdin.gui
+├── VirdinButton.kt
+├── VirdinTextButton.kt
+├── VirdinFloatingActionButton.kt
+├── VirdinTextField.kt
+├── VirdinOutlinedTextField.kt
+├── VirdinCheckbox.kt
+└── VirdinRadioButton.kt
 ```
 
 ---

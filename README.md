@@ -3,7 +3,8 @@
 A custom Compose Desktop window library built for the **Virdin Linux desktop environment**. VirdinWindow replaces the native window frame with a fully composable, themeable window shell featuring liquid glass visuals, intelligent edge snapping, and a flexible title bar decoration system.
 
 ---
-
+[![](https://jitpack.io/v/OShane-McKenzie/virdin-window.svg)](https://jitpack.io/#OShane-McKenzie/virdin-window)
+---
 ## Features
 
 - **Liquid glass rendering** via `io.github.fletchmckee.liquid` on both the title bar and window background
@@ -17,6 +18,24 @@ A custom Compose Desktop window library built for the **Virdin Linux desktop env
 - **Minimum size enforcement** via a component listener attached at window creation
 
 ---
+
+
+## Installation
+
+```kotlin
+// settings.gradle.kts
+dependencyResolutionManagement {
+    repositories {
+        mavenCentral()
+        maven("https://jitpack.io")
+    }
+}
+
+// build.gradle.kts
+dependencies {
+    implementation("com.github.OShane-McKenzie:virdin-window:1.0.0-ALPHA")
+}
+```
 
 ## Snap Zones
 

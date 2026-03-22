@@ -448,12 +448,6 @@ pkg.virdin.gui
 
 ---
 
-## Acknowledgements
-
-The liquid glass rendering used throughout VirdinWindow is powered by the [`liquid`](https://github.com/fletchmckee/liquid) library by [Fletcher McKee](https://github.com/fletchmckee). The frosted refraction, dispersion, and saturation effects on the title bar and window background would not be possible without that work.
-
----
-
 ## License
 
 This project is licensed under the **GNU General Public License v3.0**. See [LICENSE](LICENSE) for the full license text.

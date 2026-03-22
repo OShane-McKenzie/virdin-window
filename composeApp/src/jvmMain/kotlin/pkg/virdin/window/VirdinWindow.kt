@@ -55,9 +55,6 @@ import androidx.compose.ui.window.WindowPlacement
 import androidx.compose.ui.window.WindowPosition
 import androidx.compose.ui.window.WindowState
 import androidx.compose.ui.window.rememberWindowState
-import io.github.fletchmckee.liquid.liquefiable
-import io.github.fletchmckee.liquid.liquid
-import io.github.fletchmckee.liquid.rememberLiquidState
 import pkg.virdin.window.models.VirdinWindowConfig
 import pkg.virdin.window.objects.enums.ButtonPosition
 import pkg.virdin.composelinuxutils.ScreenConfig
@@ -101,7 +98,7 @@ fun VirdinWindow(
         onPreviewKeyEvent = onPreviewKeyEvent,
         alwaysOnTop = alwaysOnTop
     ) {
-        val liquidState = rememberLiquidState()
+
         val snapState = remember { mutableStateOf<SnapState?>(null) }
         var isMaximized by remember { mutableStateOf(state.placement == WindowPlacement.Maximized) }
         val density = LocalDensity.current
@@ -144,22 +141,11 @@ fun VirdinWindow(
                         color = Color(config.windowBackgroundColor).copy(alpha = config.windowBackgroundTransparency),
                         shape = windowShape
                     )
-                    .liquefiable(liquidState)
+                    //.liquefiable(liquidState)
             )
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .liquid(liquidState) {
-                        frost      = 30.dp
-                        shape      = windowShape
-                        refraction = 0.18f
-                        curve      = 0.25f
-                        edge       = 0.0f
-                        //tint       = Color(config.windowBackgroundColor).copy(alpha = config.windowBackgroundTransparency)
-                        saturation = 1.0f
-                        dispersion = 0.0f
-                        contrast = 1.0f
-                    }
                     .border(width = 2.dp, color = Color(config.borderColor).copy(alpha = config.titleBarTransparency), shape = windowShape)
                     .onGloballyPositioned {
                         screenConfig.getSystemSize(it, density)
@@ -171,7 +157,7 @@ fun VirdinWindow(
                 VirdinDraggableRegion(window, state, snapState = snapState, onMaximisedChange = {isMaximized = it}) {
                     VirdinTitleBar(
                         config = config,
-                        liquidState = liquidState
+                        //liquidState = liquidState
                     ) {
                         VirdinWindowDecorations(
                             position = config.buttonPosition,

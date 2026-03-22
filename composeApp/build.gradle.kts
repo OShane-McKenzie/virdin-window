@@ -14,16 +14,20 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            implementation(libs.compose.runtime)
-            implementation(libs.compose.foundation)
-            implementation(libs.compose.material3)
-            implementation(libs.compose.ui)
-            implementation(libs.compose.components.resources)
-            implementation(libs.compose.uiToolingPreview)
+            // Compose Core
+            implementation(compose.runtime)
+            implementation(compose.foundation)
+            implementation(compose.material3)
+            implementation(compose.ui)
+
+            // Compose Resources & Tooling
+            implementation(compose.components.resources)
+            implementation(compose.components.uiToolingPreview)
+
+            // Lifecycle & ViewModel
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.androidx.lifecycle.runtimeCompose)
             implementation("org.jetbrains.compose.material:material-icons-extended:1.7.3")
-            implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.1")
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
@@ -31,11 +35,10 @@ kotlin {
         jvmMain.dependencies {
             implementation(compose.desktop.currentOs)
             implementation(libs.kotlinx.coroutinesSwing)
-            implementation("com.github.OShane-McKenzie:composelinuxutils:1.0.5-ALPHA")
+            implementation("com.github.OShane-McKenzie:composelinuxutils:1.0.6-ALPHA")
             implementation("net.java.dev.jna:jna:5.14.0")
             implementation("net.java.dev.jna:jna-platform:5.14.0")
-            implementation("io.github.fletchmckee.liquid:liquid:1.1.1")
-
+            implementation("com.github.OShane-McKenzie:wayland:2.1.9-ALPHA")
         }
     }
 }
@@ -61,7 +64,7 @@ publishing {
         create<MavenPublication>("maven") {
             groupId = "pkg.virdin"
             artifactId = "window"
-            version = "1.0.2"
+            version = "1.0.3"
 
             from(components["kotlin"])
         }

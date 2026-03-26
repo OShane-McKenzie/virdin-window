@@ -38,7 +38,7 @@ kotlin {
             implementation("com.github.OShane-McKenzie:composelinuxutils:1.0.6-ALPHA")
             implementation("net.java.dev.jna:jna:5.14.0")
             implementation("net.java.dev.jna:jna-platform:5.14.0")
-            implementation("com.github.OShane-McKenzie:wayland:2.1.9-ALPHA")
+            //implementation("com.github.OShane-McKenzie:wayland:2.1.9-ALPHA")
         }
     }
 }
@@ -64,7 +64,7 @@ publishing {
         create<MavenPublication>("maven") {
             groupId = "pkg.virdin"
             artifactId = "window"
-            version = "1.0.3"
+            version = "1.0.4"
 
             from(components["kotlin"])
         }

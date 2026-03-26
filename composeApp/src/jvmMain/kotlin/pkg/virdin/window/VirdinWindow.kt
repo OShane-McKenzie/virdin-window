@@ -75,6 +75,7 @@ fun VirdinWindow(
     windowButtonColors: VirdinWindowButtonColors = virdinDefaultWindowButtonColors(),
     alwaysOnTop: Boolean = false,
     resizable: Boolean = true,
+    showDecoration: Boolean = true,
     enabled: Boolean = true,
     focusable: Boolean = true,
     onPreviewKeyEvent: (KeyEvent) -> Boolean = { false },
@@ -94,11 +95,11 @@ fun VirdinWindow(
         enabled = enabled,
         focusable = focusable,
         state = state,
+
         onKeyEvent = onKeyEvent,
         onPreviewKeyEvent = onPreviewKeyEvent,
         alwaysOnTop = alwaysOnTop
     ) {
-
         val snapState = remember { mutableStateOf<SnapState?>(null) }
         var isMaximized by remember { mutableStateOf(state.placement == WindowPlacement.Maximized) }
         val density = LocalDensity.current
@@ -154,52 +155,63 @@ fun VirdinWindow(
                 verticalArrangement = Arrangement.Top,
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                VirdinDraggableRegion(window, state, snapState = snapState, onMaximisedChange = {isMaximized = it}) {
-                    VirdinTitleBar(
-                        config = config,
-                        //liquidState = liquidState
-                    ) {
-                        VirdinWindowDecorations(
-                            position = config.buttonPosition,
-                            isMaximized = isMaximized,
-                            state = state,
-                            density = density,
-                            snapState = snapState,
-                            title = title,
-                            titleColor = config.titleColor,
-                            buttonColors = windowButtonColors,
-                            onCloseRequest = { onCloseRequest.invoke() },
-                            onMaximizeRequest = {
-                                val saved = snapState.value?.preSnapBounds?.get()
-                                SwingUtilities.invokeLater {
-                                    if (saved != null) {
-                                        with(density) {
-                                            state.position = WindowPosition(saved.x.toDp(), saved.y.toDp())
-                                            state.size = DpSize(saved.width.toDp(), saved.height.toDp())
+                if(showDecoration){
+                    VirdinDraggableRegion(
+                        window,
+                        state,
+                        snapState = snapState,
+                        onMaximisedChange = { isMaximized = it }) {
+                        VirdinTitleBar(
+                            config = config,
+                            //liquidState = liquidState
+                        ) {
+                            VirdinWindowDecorations(
+                                position = config.buttonPosition,
+                                isMaximized = isMaximized,
+                                state = state,
+                                density = density,
+                                snapState = snapState,
+                                title = title,
+                                titleColor = config.titleColor,
+                                buttonColors = windowButtonColors,
+                                onCloseRequest = { onCloseRequest.invoke() },
+                                onMaximizeRequest = {
+                                    val saved = snapState.value?.preSnapBounds?.get()
+                                    SwingUtilities.invokeLater {
+                                        if (saved != null) {
+                                            with(density) {
+                                                state.position = WindowPosition(saved.x.toDp(), saved.y.toDp())
+                                                state.size = DpSize(saved.width.toDp(), saved.height.toDp())
+                                            }
+                                            snapState.value?.preSnapBounds?.set(null)
+                                            snapState.value?.snapCooldownUntil?.set(System.currentTimeMillis() + 1000L)
+                                            isMaximized = false
+                                        } else {
+                                            snapState.value?.preSnapBounds?.set(
+                                                Rectangle(
+                                                    window.location.x,
+                                                    window.location.y,
+                                                    window.width,
+                                                    window.height
+                                                )
+                                            )
+                                            val screen = Toolkit.getDefaultToolkit().screenSize
+                                            with(density) {
+                                                state.position = WindowPosition(0.dp, 0.dp)
+                                                state.size = DpSize(screen.width.toDp(), screen.height.toDp())
+                                            }
+                                            isMaximized = true
                                         }
-                                        snapState.value?.preSnapBounds?.set(null)
-                                        snapState.value?.snapCooldownUntil?.set(System.currentTimeMillis() + 1000L)
-                                        isMaximized = false
-                                    } else {
-                                        snapState.value?.preSnapBounds?.set(
-                                            Rectangle(window.location.x, window.location.y, window.width, window.height)
-                                        )
-                                        val screen = Toolkit.getDefaultToolkit().screenSize
-                                        with(density) {
-                                            state.position = WindowPosition(0.dp, 0.dp)
-                                            state.size = DpSize(screen.width.toDp(), screen.height.toDp())
-                                        }
-                                        isMaximized = true
                                     }
+                                },
+                                onMinimizeRequest = {
+                                    state.isMinimized = true
                                 }
-                            },
-                            onMinimizeRequest = {
-                                state.isMinimized = true
+                            ) {
+                                titleBarContent.invoke(this)
                             }
-                        ){
-                            titleBarContent.invoke(this)
-                        }
 
+                        }
                     }
                 }
                 Box(
